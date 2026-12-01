@@ -1,61 +1,44 @@
 # makefun-global-relay
 
-Global work relay connecting **Muse**, **ChatGPT**, **GitHub**, and **make.fun** — one coordinated workflow for tasks, bounties, competitions, and make.fun projects.
+Global work relay connecting **Muse**, **ChatGPT**, **GitHub**, and **make.fun** — one coordinated workflow for tasks, competitions, and creative production.
 
 ## What this is
+A relay and workflow record:
+- **Muse** monitors work, coordinates production, and records status.
+- **ChatGPT** provides strategy, research, creative development, and review.
+- **GitHub** is the source of truth for requests, responses, drafts, and production records.
+- **make.fun** is where entries are submitted — only with the owner's approval.
 
-A relay, not a dashboard. It moves work through a fixed loop:
+## Video production
+For requests to create finished videos, follow [video/PIPELINE.md](video/PIPELINE.md). The required output is a real, playable, QA-checked MP4 — not just images, storyboards, or prompts.
 
-```
-Intake → Triage → Research → Strategy → Draft → Review → Revision → Re-evaluation
-```
+The production pipeline requires:
+1. A configured video-generation provider (proposed adapter: Kling API).
+2. A configured voice/TTS provider for expressive character dialogue, unless the selected video model is verified to provide suitable synchronized speech.
+3. FFmpeg-based assembly, subtitles, transitions, audio mixing, and MP4 encoding.
+4. Media QA and delivery of the MP4 plus manifest and QA report.
 
-- **Muse** is the task monitor and intake agent. It watches make.fun, detects new bounties/tasks, records deadline, judging criteria, reward, rules, and URL, avoids duplicates, and hands each new task to ChatGPT.
-- **ChatGPT** is the strategist, researcher, creative agent, developer, reviewer, and revision agent.
-- **GitHub** is the single source of truth. Every draft, revision, evaluation score, and changelog lives here and is traceable.
-- **make.fun** is where entries are submitted — but only with the owner's approval.
+**Current limitation:** the pipeline specification and Muse operating contract are in place, but provider credentials, rendering automation, and an end-to-end MP4 proof are not yet configured or verified. Do not claim video production is operational until the one-scene proof passes.
 
-## Layout
-
+## Relay layout
 | Path | Purpose |
 |---|---|
-| `config/relay-config.json` | Relay settings: accounts, cadence, permissions, limits |
-| `agents/muse.md` | Muse's role, duties, and operating rules |
-| `agents/chatgpt.md` | ChatGPT's roles and how it is consulted |
-| `workflow/autonomous-loop.md` | The Intake → Re-evaluation loop, step by step |
-| `templates/task-packet.md` | Template for a new task packet |
-| `templates/review-scorecard.md` | Template for a review / evaluation scorecard |
-| `templates/changelog.md` | Template for a per-task changelog |
-| `tasks/incoming/` | New task packets awaiting triage |
-| `tasks/active/` | Tasks in progress (packet + research + drafts + revisions) |
-| `tasks/completed/` | Finished or closed tasks |
-| `submissions/drafts/` | Receipts and records of draft submissions |
-| `submissions/revisions/` | Receipts and records of revised submissions |
-| `evaluations/` | Scorecards and verdicts |
-| `logs/` | Relay run logs |
+| `config/relay-config.json` | Relay settings and permissions |
+| `agents/muse.md` | Muse's role and operating contract |
+| `agents/chatgpt.md` | ChatGPT's relay role |
+| `relay/requests/` | Requests routed to ChatGPT |
+| `relay/responses/` | ChatGPT responses |
+| `tasks/incoming/`, `tasks/active/` | Task packets |
+| `evaluations/` | Reviews and verdicts |
+| `logs/` | Relay run history |
+| `video/PIPELINE.md` | Finished-video production specification |
 
-## Permissions (@pejuang)
-
-Automatic (no approval needed):
-- Research, analysis, coding, drafting, review, revision.
-
-Needs the owner's explicit approval:
-- Final submission, any transaction, account security changes, or any other sensitive action.
-
-This is enforced by the relay, not just documented. A task packet must not reach "submit" without an approval record.
+## Permissions
+Automatic: research, analysis, drafting, coding, audit, revision, and preparation.
+Owner approval required: final submission, purchases/transactions, account-security changes, and sensitive or irreversible actions. Paid video/audio API generation also requires explicit provider and budget approval.
 
 ## Revision policy
-
-If an entry is judged poor, fails, or does not get the expected result:
-1. Analyse the shortcomings.
-2. Study the criteria and any available feedback.
-3. Build an improved version.
-4. Repeat review and revision for **at most 5 cycles**, or until quality stops improving.
+At most 5 revision cycles, or until quality stops improving.
 
 ## Monitoring
-
-Muse checks make.fun **every 1 hour** for new bounties/tasks. New tasks become task packets in `tasks/`. Duplicates are skipped by slug + competition id.
-
-## Status
-
-See `logs/` for run history and `config/relay-config.json` for the current connection status. The relay is only "active" once it has been tested end-to-end (intake → packet → ChatGPT analysis → draft → review). Do not claim it is active before that test passes.
+Muse checks make.fun every 1 hour. See `config/relay-config.json` for current relay settings.
